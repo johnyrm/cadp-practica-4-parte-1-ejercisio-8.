@@ -1,0 +1,47 @@
+{ Realizar un programa que lea y almacene el salario de los empleados de una empresa de turismo (a lo 
+sumo 300 empleados). La carga finaliza cuando se lea el salario 0 (que no debe procesarse) o cuando 
+se completa el vector.  Una vez finalizada la carga de datos se pide: 
+a. Realizar un módulo que incremente el salario de cada empleado en un 15%. Para ello, implementar 
+un módulo que reciba como parámetro un valor real X, el vector de valores reales y su dimensión 
+lógica y retorne el mismo vector en el cual cada elemento fue multiplicado por el valor X. 
+b. Realizar un módulo que muestre en pantalla el sueldo promedio de los empleados de la empresa.}
+program ejercisio10;
+const
+  dimf=300;
+type
+  vector=array [1..dimf]of real;
+procedure sueldopromedio(salarios:vector;diml:integer);
+var
+sumadesueldos:real;
+sueldopromedioempleados:real;
+i:integer;
+begin
+for i:=1 to diml do
+sumadesueldos:=sumadesueldos + salarios[i];
+sueldopromedioempleados:=sumadesueldos/diml;
+writeln('el sueldom promedio es':,sueldopromedioempleados);
+end;
+procedure incrementarsalario(x:real;var salarios:vector;diml);
+var
+i:integer;
+begin
+for i:=1 to diml do
+salarios[i]:=salarios[i]*x;
+end;
+var
+diml:integer;
+salarios:vector;
+salario:real;
+x:real;
+begin
+diml:=0;
+read(salario);
+while(diml<dimf)and(salario<>0)do begin
+diml:=diml+1;
+salarios[diml]:=salario;
+read(salario);
+end;
+read(x);
+incrementarsalario(x,salarios,diml);
+sueldopromedio(salarios,diml);
+end.
